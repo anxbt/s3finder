@@ -1,0 +1,16 @@
+node_modules/
+dist/
+out/
+.omx/
+.codex/
+test/artifacts/qa/
+.DS_Store
+*.log
+
+# Never commit credentials. The app holds them in main-process memory only.
+.env
+.env.*
+electron-builder.env
+*.pem
+*.p12
+*.pfx

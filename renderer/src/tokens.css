@@ -1,0 +1,173 @@
+/*
+ * Design tokens — frontend-spec.md §2.
+ *
+ * THE ONLY PLACE CONSTANTS LIVE. No component may hardcode a colour, size or
+ * metric. That isolation is what keeps the open design decision (macOS skin vs
+ * platform-adaptive vs neutral) cheap to reverse.
+ *
+ * Values were extracted from macOS 15.7.7 AppKit, not guessed.
+ *
+ * Theme resolution handles all three states: an explicit choice stamps
+ * data-theme on :root, while the default "system" setting stamps nothing and
+ * only prefers-color-scheme separates light from dark. Every token therefore
+ * has its base definition on bare :root — a token defined only inside a media
+ * query would break the manual toggle.
+ */
+
+:root {
+  /* --- surfaces (light) --- */
+  --bg-window: #ececec;
+  --bg-content: #ffffff;
+  --bg-under-page: #f0f0f0;
+  --bg-sidebar: #e8e8e8;
+  --sidebar-material: rgb(235 235 238 / 62%);
+  --sidebar-selection: rgb(255 255 255 / 58%);
+  --sidebar-selection-border: rgb(255 255 255 / 46%);
+  --grid-line: #e6e6e6;
+
+  /* Finder-style folder artwork: back/tab, ridge, and front face. */
+  --folder-back-top: #25afe4;
+  --folder-back-bottom: #158bc3;
+  --folder-tab-top: #60d8fa;
+  --folder-tab-bottom: #31b9ed;
+  --folder-front-top: #65d8fb;
+  --folder-front-mid: #48c4f2;
+  --folder-front-bottom: #35afe6;
+
+  /* --- accent + selection --- */
+  --accent: #007aff;
+  --bg-selected: #0064e1;
+  --bg-selected-unfocused: #dcdcdc;
+  --bg-selected-text: #b3d7ff;
+  --on-selected: #ffffff;
+
+  /* --- labels --- */
+  --label: rgb(0 0 0 / 84.7%);
+  --label-secondary: rgb(0 0 0 / 49.8%);
+  --label-tertiary: rgb(0 0 0 / 25.9%);
+  --separator: rgb(0 0 0 / 9.8%);
+  --hover: rgb(0 0 0 / 5%);
+
+  /* --- status accents --- */
+  --blue: #007aff;
+  --red: #ff3b30;
+  --green: #28cd41;
+  --orange: #ff9500;
+  --yellow: #ffcc00;
+  --gray: #8e8e93;
+
+  /* --- Quick Look --- */
+  --preview-scrim: rgb(0 0 0 / 14%);
+  --preview-panel: #242429;
+  --preview-toolbar: #303038;
+  --preview-document: #f7f7f8;
+  --preview-document-label: #202124;
+  --preview-source: #171719;
+  --preview-source-label: #f0f0f2;
+  --preview-border: rgb(255 255 255 / 18%);
+  --preview-shadow: 0 28px 90px rgb(0 0 0 / 52%), 0 3px 14px rgb(0 0 0 / 38%);
+
+  /* --- typography --- */
+  --font-ui: system-ui, -apple-system, "SF Pro Text", "Inter", "Segoe UI Variable",
+             "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+  --fs-body: 13px;
+  --fs-small: 11px;
+  --fs-label: 10px;
+  --fs-title3: 15px;
+
+  /* --- metrics --- */
+  --titlebar-h: 38px;      /* taller than AppKit's 28pt: holds nav + breadcrumb */
+  --statusbar-h: 24px;
+  --sidebar-w: 180px;
+  --row-h: 24px;
+  --tile-w: 140px;
+  --tile-h: 164px;
+  --thumb-w: 144px;
+  --thumb-h: 256px;        /* real dataset aspect: 900x1600 scaled to 256 long edge */
+  --tile-gap: 14px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --preview-w: 920px;
+  --preview-h: 620px;
+  --preview-radius: 14px;
+  --preview-toolbar-h: 44px;
+  --preview-filmstrip-h: 92px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-window: #323232;
+    --bg-content: #1e1e1e;
+    --bg-under-page: #282828;
+    --bg-sidebar: #2a2a2a;
+    --sidebar-material: rgb(38 36 44 / 68%);
+    --sidebar-selection: rgb(255 255 255 / 13%);
+    --sidebar-selection-border: rgb(255 255 255 / 7%);
+    --grid-line: #1a1a1a;
+
+    --bg-selected: #0059d1;
+    --bg-selected-unfocused: #464646;
+    --bg-selected-text: #3f638b;
+
+    --label: rgb(255 255 255 / 84.7%);
+    --label-secondary: rgb(255 255 255 / 54.9%);
+    --label-tertiary: rgb(255 255 255 / 24.7%);
+    --separator: rgb(255 255 255 / 9.8%);
+    --hover: rgb(255 255 255 / 6%);
+
+    --blue: #0a84ff;
+    --red: #ff453a;
+    --green: #32d74b;
+    --orange: #ff9f0a;
+    --yellow: #ffd60a;
+    --gray: #98989d;
+
+    --preview-scrim: rgb(0 0 0 / 20%);
+    --preview-panel: #1d1d21;
+    --preview-toolbar: #29292f;
+    --preview-document: #202024;
+    --preview-document-label: #f0f0f2;
+    --preview-source: #121214;
+    --preview-source-label: #f2f2f4;
+    --preview-border: rgb(255 255 255 / 16%);
+  }
+}
+
+/* Repeated so an explicit toggle wins in both directions. */
+:root[data-theme="dark"] {
+  --bg-window: #323232;
+  --bg-content: #1e1e1e;
+  --bg-under-page: #282828;
+  --bg-sidebar: #2a2a2a;
+  --sidebar-material: rgb(38 36 44 / 68%);
+  --sidebar-selection: rgb(255 255 255 / 13%);
+  --sidebar-selection-border: rgb(255 255 255 / 7%);
+  --grid-line: #1a1a1a;
+
+  --bg-selected: #0059d1;
+  --bg-selected-unfocused: #464646;
+  --bg-selected-text: #3f638b;
+
+  --label: rgb(255 255 255 / 84.7%);
+  --label-secondary: rgb(255 255 255 / 54.9%);
+  --label-tertiary: rgb(255 255 255 / 24.7%);
+  --separator: rgb(255 255 255 / 9.8%);
+  --hover: rgb(255 255 255 / 6%);
+
+  --blue: #0a84ff;
+  --red: #ff453a;
+  --green: #32d74b;
+  --orange: #ff9f0a;
+  --yellow: #ffd60a;
+  --gray: #98989d;
+
+  --preview-scrim: rgb(0 0 0 / 20%);
+  --preview-panel: #1d1d21;
+  --preview-toolbar: #29292f;
+  --preview-document: #202024;
+  --preview-document-label: #f0f0f2;
+  --preview-source: #121214;
+  --preview-source-label: #f2f2f4;
+  --preview-border: rgb(255 255 255 / 16%);
+}

@@ -1,0 +1,253 @@
+/* Cross-platform Quick Look surface, modelled on the supplied Finder screenshots. */
+
+.quicklook {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.quicklook-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--preview-scrim);
+  animation: ql-fade .12s ease-out;
+}
+
+.quicklook-panel {
+  position: relative;
+  width: min(var(--preview-w), calc(100vw - 56px));
+  height: min(var(--preview-h), calc(100vh - 56px));
+  min-width: 440px;
+  min-height: 320px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  resize: both;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: var(--preview-toolbar-h) minmax(0, 1fr) auto;
+  border: 1px solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  background: var(--preview-panel);
+  box-shadow: var(--preview-shadow);
+  animation: ql-enter .16s cubic-bezier(.2,.85,.3,1);
+}
+
+.quicklook-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  height: var(--preview-toolbar-h);
+  padding: 0 10px;
+  background: var(--preview-toolbar);
+  border-bottom: 1px solid var(--preview-border);
+}
+
+.ql-title, .ql-actions, .ql-controls { display: flex; align-items: center; gap: 6px; }
+.ql-actions { justify-content: flex-end; }
+.ql-title { min-width: 0; }
+.ql-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-body);
+  font-weight: 650;
+  color: var(--preview-source-label);
+}
+
+.ql-btn {
+  appearance: none;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 7px;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgb(255 255 255 / 7%);
+  color: var(--preview-source-label);
+  font: var(--fs-small)/1 var(--font-ui);
+}
+.ql-btn:hover:not(:disabled) { background: rgb(255 255 255 / 13%); }
+.ql-btn:disabled { opacity: .35; }
+.ql-btn.on { background: var(--accent); border-color: transparent; color: #fff; }
+.ql-close { border-radius: 50%; width: 22px; min-width: 22px; height: 22px; padding: 0; font-size: 15px; }
+
+.quicklook-body {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+  background: var(--preview-source);
+  color: var(--preview-source-label);
+  user-select: text;
+}
+
+.ql-loading, .ql-error, .ql-unsupported {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px;
+  text-align: center;
+  color: var(--label-secondary);
+}
+.ql-loading::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: ql-spin .75s linear infinite;
+}
+
+.ql-image-stage {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: #111114;
+}
+.ql-image-content {
+  transform-origin: center;
+  transition: transform .1s ease-out;
+  max-width: 100%;
+  max-height: 100%;
+}
+.ql-image-content.actual { max-width: none; max-height: none; }
+.ql-image-content img, .ql-image-content canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 3px 18px rgb(0 0 0 / 32%);
+}
+.ql-image-content.actual img, .ql-image-content.actual canvas {
+  max-width: none;
+  max-height: none;
+}
+
+.ql-document {
+  width: min(900px, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 34px 42px 64px;
+  background: var(--preview-document);
+  color: var(--preview-document-label);
+  font-size: 14px;
+  line-height: 1.62;
+}
+.ql-document h1, .ql-document h2, .ql-document h3 { line-height: 1.22; margin: 1.4em 0 .55em; }
+.ql-document h1:first-child { margin-top: 0; }
+.ql-document a { color: var(--blue); }
+.ql-document code { font-family: var(--font-mono); font-size: .92em; }
+.ql-document pre {
+  overflow: auto;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: rgb(127 127 127 / 12%);
+}
+.ql-document table { width: 100%; border-collapse: collapse; }
+.ql-document th, .ql-document td { padding: 7px 10px; border: 1px solid rgb(127 127 127 / 25%); text-align: left; }
+.ql-document blockquote { margin-left: 0; padding-left: 14px; border-left: 3px solid var(--blue); color: var(--label-secondary); }
+.ql-md-image { display: inline-block; padding: 2px 6px; border-radius: 4px; background: rgb(127 127 127 / 12%); }
+
+.ql-source {
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 18px 20px 48px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  color: var(--preview-source-label);
+  background: var(--preview-source);
+  font: 12px/1.52 var(--font-mono);
+  user-select: text;
+}
+
+.ql-notice {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--orange) 22%, var(--preview-toolbar));
+  color: var(--preview-source-label);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+
+.ql-pdf { min-height: 100%; padding: 22px; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.ql-pdf-page {
+  width: min(860px, calc(100% - 18px));
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #777;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 35%);
+}
+.ql-pdf-page canvas { display: block; width: 100%; height: auto; }
+
+.ql-filmstrip {
+  height: var(--preview-filmstrip-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 14px;
+  background: var(--preview-toolbar);
+  border-top: 1px solid var(--preview-border);
+}
+.ql-film-item {
+  appearance: none;
+  width: 62px;
+  height: 72px;
+  flex: none;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--preview-source-label);
+  overflow: hidden;
+}
+.ql-film-item.on { border-color: var(--accent); }
+.ql-film-item img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 3px; }
+.ql-film-label { display: grid; place-items: center; width: 100%; height: 100%; font: 9px/1.1 var(--font-mono); overflow-wrap: anywhere; }
+
+@keyframes ql-enter { from { opacity: 0; transform: scale(.975) translateY(8px); } }
+@keyframes ql-fade { from { opacity: 0; } }
+@keyframes ql-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .quicklook-panel, .quicklook-backdrop, .ql-image-content { animation: none; transition: none; }
+}
+
+@media (max-width: 700px) {
+  .quicklook { padding: 10px; }
+  .quicklook-panel { min-width: 0; width: 100%; height: 100%; resize: none; border-radius: 10px; }
+  .quicklook-toolbar { grid-template-columns: minmax(90px, 1fr) auto auto; gap: 5px; padding-inline: 7px; }
+  .ql-controls { display: flex; gap: 2px; }
+  .ql-controls .ql-btn { min-width: 25px; padding-inline: 5px; }
+  .ql-document { padding: 24px 22px 48px; }
+  .ql-actions .ql-action-label {
+    width: 28px;
+    min-width: 28px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+  }
+  .ql-actions .ql-action-label::after { content: "↗"; font-size: 13px; }
+}

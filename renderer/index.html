@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>S3Finder</title>
+<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="src/app.css">
+<link rel="stylesheet" href="src/preview.css">
+</head>
+<body>
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag"></div>
+    <div class="nav" id="nav"></div>
+    <div class="crumbs" id="crumbs"></div>
+    <div class="tools" id="tools"></div>
+  </div>
+
+  <div class="body">
+    <nav class="sidebar" id="sidebar"></nav>
+    <div class="resizer" id="resizer" title="Drag to resize"></div>
+    <main class="content" id="content">
+      <div class="scroll" id="scroll"><div class="sizer" id="sizer"></div></div>
+      <div class="state" id="state" hidden></div>
+    </main>
+  </div>
+
+  <footer class="statusbar" id="statusbar"></footer>
+
+  <div id="preview" hidden></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
