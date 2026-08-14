@@ -36,8 +36,10 @@ test('preview cache writes owner-only files and evicts least-recently-used range
   assert.equal(String(await cache.read('b', 'b', 'e', 0, 4)), 'bbbb');
 
   const file = cache.fileFor('b', 'b', 'e', 0, 4);
-  const mode = (await fsp.stat(file)).mode & 0o777;
-  assert.equal(mode, 0o600);
+  if (process.platform !== 'win32') {
+    const mode = (await fsp.stat(file)).mode & 0o777;
+    assert.equal(mode, 0o600);
+  }
 
   const entries = await fsp.readdir(path.dirname(file));
   assert.deepEqual(entries, [path.basename(file)], 'atomic writes leave no temporary range files');
