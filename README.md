@@ -4,6 +4,8 @@
 
 # S3Finder
 
+[![CI](https://github.com/anxbt/s3finder/actions/workflows/ci.yml/badge.svg)](https://github.com/anxbt/s3finder/actions/workflows/ci.yml)
+
 A desktop explorer for large S3 buckets of training images. Electron + Node, cross-platform (macOS · Windows · Ubuntu/Debian).
 
 **Connected to real AWS.** Sample data exists only behind an explicit `--mock` flag — with no connection the app shows a prompt, never invented folders.
@@ -35,6 +37,13 @@ A desktop explorer for large S3 buckets of training images. Electron + Node, cro
 npm install
 npm start
 ```
+
+## Releases
+
+Download platform installers from [GitHub Releases](https://github.com/anxbt/s3finder/releases/latest).
+macOS ships as DMG and ZIP, Windows as an NSIS installer, and Linux as AppImage
+and DEB. The complete tagging, packaging, signing, and checksum process is
+documented in [releases/README.md](releases/README.md).
 
 Then click **+** next to **Buckets**. The first sheet asks for a bucket name *and* credentials, since a bucket alone is unreadable. Credentials can come from typed keys, a `~/.aws/credentials` profile, or a `.env` file.
 
@@ -103,6 +112,6 @@ Every design choice traces to a number taken against the live bucket:
 
 ## Not built yet
 
-The SQLite object index (prefixes are currently enumerated into memory), cache eviction, EC2 start/stop, and packaging. See [backend-spec.md](backend-spec.md) §10.
+The SQLite object index (prefixes are currently enumerated into memory), cache eviction, and EC2 start/stop. See [backend-spec.md](backend-spec.md) §10.
 
 S3 write operations (upload, delete, rename) are deliberately out of scope.

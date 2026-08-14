@@ -1,21 +1,33 @@
 {
   "name": "s3finder",
+  "productName": "S3Finder",
   "version": "0.1.0",
   "private": true,
   "description": "A desktop explorer for large S3 buckets of training images",
+  "author": "anxbt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anxbt/s3finder.git"
+  },
   "main": "main/index.js",
   "type": "commonjs",
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
     "icons": "bash scripts/generate-icons.sh",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
     "test": "node --test"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "electron": "^43.4.0"
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3"
   },
   "dependencies": {
     "@aws-sdk/client-ec2": "^3.1110.0",

@@ -1,0 +1,60 @@
+appId: io.github.anxbt.s3finder
+productName: S3Finder
+asar: true
+
+directories:
+  output: dist
+  buildResources: build/icons
+
+files:
+  - main/**/*
+  - preload/**/*
+  - renderer/**/*
+  - assets/branding/s3finder-icon.png
+  - package.json
+
+mac:
+  icon: build/icons/s3finder.icns
+  category: public.app-category.utilities
+  artifactName: ${productName}-${version}-macOS-${arch}.${ext}
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+
+win:
+  icon: build/icons/s3finder.ico
+  artifactName: ${productName}-${version}-Windows-${arch}-Setup.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+
+linux:
+  icon: build/icons/s3finder-512.png
+  category: Utility
+  artifactName: ${productName}-${version}-Linux-${arch}.${ext}
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+
+publish:
+  provider: github
+  owner: anxbt
+  repo: s3finder
