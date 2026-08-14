@@ -45,6 +45,7 @@ nsis:
 linux:
   icon: build/icons/s3finder-512.png
   category: Utility
+  syncDesktopName: true
   artifactName: ${productName}-${version}-Linux-${arch}.${ext}
   target:
     - target: AppImage
